@@ -1965,6 +1965,18 @@ input[type="checkbox"] {
   }
 }
 
+@media (max-width: 600px) {
+  .contenedor_general_CHAT {
+    right: 12px;
+  }
+
+  .icono_whats_app {
+    right: 24px;
+    bottom: 16px;
+    width: 48px;
+    max-width: calc(100vw - 48px);
+  }
+}
 
 .contenedor_titulo_chat {
   position: relative;
