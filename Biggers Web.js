@@ -17,16 +17,6 @@ Boton_fondo.onclick = function () {
 
 
 
-//*boton activar menu_oculto*//
-
-let togglebtn = document.querySelector(".togglebtn_swuish");
-let container = document.querySelector(".container-menu_oculto");
-
-togglebtn.onclick = function () {
-  container.classList.toggle("active_text");
-};
-
-
 const menuBtn = document.querySelector(".cont_Boton_menu");
 const nav = document.querySelector(".navigation");
 
@@ -88,7 +78,58 @@ document.getElementById('next').onclick = function () {
 document.getElementById('prev').onclick = function () {
   let lists = document.querySelectorAll('.item');
   document.getElementById('slide_cards').prepend(lists[lists.length - 1]);
-}
+};
+
+// Slider de inicio: avance automático con controles manuales.
+(function () {
+  const track = document.querySelector(".container-all .slide");
+  const slides = track ? track.querySelectorAll(".item-slide") : [];
+  const radios = document.querySelectorAll(".container-all input[name='image-slide']");
+  const previousButton = document.querySelector(".inicio_slider_prev");
+  const nextButton = document.querySelector(".inicio_slider_next");
+
+  if (!track || !slides.length || radios.length !== slides.length || !previousButton || !nextButton) {
+    console.error("No se pudo inicializar el slider de inicio: faltan elementos de control.");
+    return;
+  }
+
+  const transitionDuration = 600;
+  const pauseDuration = 4400;
+  let currentIndex = Array.from(radios).findIndex(radio => radio.checked);
+  let autoplayTimer;
+
+  if (currentIndex < 0) currentIndex = 0;
+
+  function scheduleNext(delay) {
+    clearTimeout(autoplayTimer);
+    autoplayTimer = setTimeout(() => moveTo(currentIndex + 1), delay);
+  }
+
+  function moveTo(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    radios[currentIndex].checked = true;
+    track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+    scheduleNext(transitionDuration + pauseDuration);
+  }
+
+  previousButton.addEventListener("click", () => moveTo(currentIndex - 1));
+  nextButton.addEventListener("click", () => moveTo(currentIndex + 1));
+  radios.forEach((radio, index) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) moveTo(index);
+    });
+  });
+
+  radios[currentIndex].checked = true;
+  track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+  scheduleNext(pauseDuration);
+})();
+
+document.querySelectorAll('.btn_visitar_proyecto').forEach(button => {
+  button.addEventListener('click', () => {
+    window.location.assign(button.dataset.url);
+  });
+});
 
 
 
@@ -307,4 +348,125 @@ if(menuOverlay && navigation) {
     if(icon) icon.classList.remove('open');
   });
 }
+
+// Reseñas guardadas únicamente en el navegador actual.
+(function () {
+  const form = document.getElementById("form_comentario");
+  const list = document.getElementById("lista_comentarios");
+  const status = document.getElementById("comentario_estado");
+  const photoInput = document.getElementById("comentario_foto");
+  const storageKey = "biggers_comentarios_locales";
+
+  if (!form || !list || !status || !photoInput) return;
+
+  function showStatus(message) {
+    status.textContent = message;
+  }
+
+  function createReviewCard(review) {
+    const card = document.createElement("article");
+    card.className = "tarjeta_comentario";
+
+    const person = document.createElement("div");
+    person.className = "comentario_persona";
+    const avatar = document.createElement("img");
+    avatar.src = review.photo || "./video/LOGO_BIGGERS.gif";
+    avatar.alt = review.photo ? `Foto de perfil de ${review.name}` : "Avatar de Biggers";
+    const personInfo = document.createElement("div");
+    const name = document.createElement("h3");
+    name.textContent = review.name;
+    const service = document.createElement("span");
+    service.textContent = review.service;
+    personInfo.append(name, service);
+    person.append(avatar, personInfo);
+
+    const stars = document.createElement("div");
+    stars.className = "comentario_estrellas";
+    stars.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+    stars.setAttribute("aria-label", `${review.rating} de 5 estrellas`);
+
+    const text = document.createElement("p");
+    text.textContent = `“${review.comment}”`;
+    const date = document.createElement("span");
+    date.className = "comentario_muestra";
+    date.textContent = review.date;
+
+    card.append(person, stars, text, date);
+    return card;
+  }
+
+  function loadReviews() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (!Array.isArray(saved)) throw new Error("Formato de reseñas inválido.");
+      saved.slice().reverse().forEach(review => list.prepend(createReviewCard(review)));
+    } catch (error) {
+      showStatus("No se pudieron cargar las opiniones guardadas en este navegador.");
+      console.error("Error al cargar las opiniones locales:", error);
+    }
+  }
+
+  function readPhoto(file) {
+    if (!file) return Promise.resolve("");
+    if (!file.type.startsWith("image/")) {
+      return Promise.reject(new Error("El archivo seleccionado no es una imagen."));
+    }
+    if (file.size > 600 * 1024) {
+      return Promise.reject(new Error("La foto debe pesar 600 KB o menos."));
+    }
+
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("No se pudo leer la foto seleccionada."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    showStatus("");
+
+    const formData = new FormData(form);
+    const rating = Number(formData.get("calificacion"));
+    if (!rating || rating < 1 || rating > 5) {
+      showStatus("Selecciona una calificación de 1 a 5 estrellas.");
+      return;
+    }
+
+    try {
+      const photo = await readPhoto(photoInput.files[0]);
+      const review = {
+        name: String(formData.get("nombre")).trim(),
+        service: String(formData.get("servicio")),
+        rating,
+        comment: String(formData.get("comentario")).trim(),
+        photo,
+        date: new Date().toLocaleDateString("es-CO", {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        })
+      };
+
+      if (!review.name || !review.comment) {
+        showStatus("Completa tu nombre y comentario antes de publicar.");
+        return;
+      }
+
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (!Array.isArray(saved)) throw new Error("Formato de reseñas inválido.");
+      saved.push(review);
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+      list.prepend(createReviewCard(review));
+      form.reset();
+      showStatus("¡Gracias! Tu opinión quedó guardada en este navegador.");
+    } catch (error) {
+      showStatus(error.message || "No se pudo guardar la opinión. Revisa el espacio disponible del navegador.");
+      console.error("Error al guardar la opinión local:", error);
+    }
+  });
+
+  loadReviews();
+})();
 
