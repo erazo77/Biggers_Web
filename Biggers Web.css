@@ -1980,6 +1980,10 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 600px) {
+  html {
+    overflow-x: hidden;
+  }
+
   .contenedor_general_CHAT {
     right: 12px;
   }
