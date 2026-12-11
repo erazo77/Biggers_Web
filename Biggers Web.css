@@ -1905,8 +1905,26 @@ li {
   --neomorfismo-sombra-oscura: rgba(0, 0, 0, 0.521);
 }
 
-.contenedor_general_CHAT {
+.whatsapp-widget {
   position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.whatsapp-widget > label[for="abrir_contenedor"] {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  display: block;
+  width: clamp(44px, 7vh, 60px);
+  max-width: calc(100vw - 32px);
+  pointer-events: auto;
+}
+
+.contenedor_general_CHAT {
+  position: absolute;
   width: 0;
   max-width: calc(100vw - 24px);
   display: none;
@@ -1924,7 +1942,7 @@ li {
   top: 17vh;
   box-shadow: 4px 8px 16px var(--neomorfismo-sombra-oscura),
     -8px -8px 16px var(--neomorfismo-sombra-oscura);
-
+  pointer-events: auto;
 }
 
 #abrir_contenedor:checked+label+.contenedor_general_CHAT {
@@ -1938,15 +1956,11 @@ input[type="checkbox"] {
 }
 
 .icono_whats_app {
-  position: fixed;
-  width: clamp(44px, 7vh, 60px);
-  max-width: calc(100vw - 32px);
+  display: block;
+  width: 100%;
+  max-width: 100%;
   height: auto;
   cursor: pointer;
-  top: auto;
-  right: 20px;
-  bottom: 16px;
-  z-index: 200;
   animation-name: inima_boton;
   animation-duration: 1.5s;
   animation-iteration-count: infinite;
@@ -1971,8 +1985,11 @@ input[type="checkbox"] {
   }
 
   .icono_whats_app {
+    width: 100%;
+  }
+
+  .whatsapp-widget > label[for="abrir_contenedor"] {
     right: 24px;
-    bottom: 16px;
     width: 48px;
     max-width: calc(100vw - 48px);
   }
