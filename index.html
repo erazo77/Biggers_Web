@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Biggers Web.css?v=958bc70">
+    <link rel="stylesheet" href="Biggers Web.css?v=home-back-to-top-2">
     <link rel="shortcut icon" href="./video/LOGO_BIGGERS.gif" type="image/x-icon">
     <title>Biggers_web</title>
 </head>
@@ -213,18 +213,7 @@
 
                     <div class="container-all">
 
-                        <input type="radio" id="1" name="image-slide" hidden />
-                        <input type="radio" id="2" name="image-slide" hidden />
-                        <input type="radio" id="3" name="image-slide" hidden />
-                        <input type="radio" id="4" name="image-slide" hidden />
-                        <input type="radio" id="5" name="image-slide" hidden />
-                        <input type="radio" id="6" name="image-slide" hidden />
-                        <input type="radio" id="7" name="image-slide" hidden />
-                        <input type="radio" id="8" name="image-slide" hidden />
-                        <input type="radio" id="9" name="image-slide" hidden />
-                        <input type="radio" id="10" name="image-slide" hidden />
-
-                        <div class="slide">
+                        <div class="slide" id="inicio-slider-track">
 
                             <div class="item-slide">
 
@@ -238,9 +227,9 @@
 
                                         <img class="image" src="./img/Creacion paginas web (2).jpeg" />
 
-                                        <img class="image" src="./img/Creacion paginas web (3).jpeg" />
+                                        <img class="image" src="./img/fondo de desarrollo web.jpg" />
 
-                                        <img class="image" src="./img/Creacion paginas web (4).jpeg" />
+                                        <img class="image" src="./img/fondo desarollo web 2.jpg" />
 
                                         <img class="image" src="./img/Creacion paginas web (5).jpeg" />
 
@@ -494,49 +483,27 @@
 
                     <a class="boton_contacto" href="#contacto">Contacto</a>
 
-                    <div class="pagination">
-
-                        <label class="pagination-item" for="1">
-
-                        </label>
-
-                        <label class="pagination-item" for="2">
-
-                        </label>
-
-                        <label class="pagination-item" for="3">
-
-                        </label>
-
-                        <label class="pagination-item" for="4">
-
-                        </label>
-
-                        <label class="pagination-item" for="5">
-
-                        </label>
-
-                        <label class="pagination-item" for="6">
-
-                        </label>
-
-                        <label class="pagination-item" for="7">
-
-                        </label>
-
-                        <label class="pagination-item" for="8">
-
-                        </label>
-
-                        <label class="pagination-item" for="9">
-
-                        </label>
-
-                        <label class="pagination-item" for="10">
-
-
-                        </label>
-
+                    <div class="pagination" role="group" aria-label="Controles de diapositivas">
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 1"
+                            aria-controls="inicio-slider-track" aria-current="true"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 2"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 3"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 4"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 5"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 6"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 7"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 8"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 9"
+                            aria-controls="inicio-slider-track"></button>
+                        <button class="pagination-item" type="button" aria-label="Ir a la diapositiva 10"
+                            aria-controls="inicio-slider-track"></button>
                     </div>
                     <!--  REDIRECCION DE LLAMADA -->
                     <a href="tel:3028463974">
@@ -1226,11 +1193,6 @@
             </div>
         </section>
 
-        <section id="contacto">
-
-
-
-
             <section class="contacto" id="contacto">
                 <div class="contacto-container">
                     <div class="contacto-info">
@@ -1256,13 +1218,19 @@
                     <div class="contacto-form">
                         <form>
                             <div class="input-group">
-                                <input type="text" placeholder="Tu nombre" required>
+                                <label for="contacto-nombre">Tu nombre</label>
+                                <input id="contacto-nombre" name="nombre" type="text" autocomplete="name"
+                                    placeholder="¿Cómo te llamas?" required>
                             </div>
                             <div class="input-group">
-                                <input type="email" placeholder="Tu correo" required>
+                                <label for="contacto-correo">Correo electrónico</label>
+                                <input id="contacto-correo" name="correo" type="email" autocomplete="email"
+                                    placeholder="tunombre@correo.com" required>
                             </div>
                             <div class="input-group">
-                                <textarea rows="5" placeholder="Tu mensaje" required></textarea>
+                                <label for="contacto-mensaje">Mensaje</label>
+                                <textarea id="contacto-mensaje" name="mensaje" rows="5"
+                                    placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
                             </div>
                             <button class="btn-enviar" type="submit">Enviar mensaje</button>
                         </form>
@@ -1277,12 +1245,15 @@
 
 
 
-        </section>
-
-
     </main>
 
-
+    <button class="back-to-top" type="button" aria-label="Volver al inicio" aria-hidden="true" tabindex="-1">
+        <svg class="back-to-top__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true" focusable="false">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+        </svg>
+    </button>
 
     <!-- ELEMENTOS DEL CHAT WHATASAPP -->
 
@@ -1326,7 +1297,7 @@
     <!--iconos -->
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <script src="Biggers Web.js"></script>
+    <script src="Biggers Web.js?v=home-back-to-top-2"></script>
 
     <div id="fb-root"></div>
     <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v19.0"

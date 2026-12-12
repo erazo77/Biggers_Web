@@ -34,6 +34,29 @@ document.querySelectorAll(".navigation a").forEach(link => {
   });
 });
 
+document.querySelectorAll(".R_social_nav a[href='#']").forEach(link => {
+  link.addEventListener("click", event => event.preventDefault());
+});
+
+const backToTopButton = document.querySelector(".back-to-top");
+if (backToTopButton) {
+  function updateBackToTopVisibility() {
+    const isVisible = window.scrollY > 300;
+    backToTopButton.classList.toggle("is-visible", isVisible);
+    backToTopButton.setAttribute("aria-hidden", String(!isVisible));
+    backToTopButton.tabIndex = isVisible ? 0 : -1;
+  }
+
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
+
+  backToTopButton.addEventListener("click", () => {
+    const reduceMotion = typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+}
+
 
 
 /** Boton contacto activar conte formulario */
@@ -84,44 +107,78 @@ document.getElementById('prev').onclick = function () {
 (function () {
   const track = document.querySelector(".container-all .slide");
   const slides = track ? track.querySelectorAll(".item-slide") : [];
-  const radios = document.querySelectorAll(".container-all input[name='image-slide']");
+  const paginationButtons = document.querySelectorAll(".pagination .pagination-item");
   const previousButton = document.querySelector(".inicio_slider_prev");
   const nextButton = document.querySelector(".inicio_slider_next");
 
-  if (!track || !slides.length || radios.length !== slides.length || !previousButton || !nextButton) {
+  if (!track || !slides.length || paginationButtons.length !== slides.length || !previousButton || !nextButton) {
     console.error("No se pudo inicializar el slider de inicio: faltan elementos de control.");
     return;
   }
 
   const transitionDuration = 600;
   const pauseDuration = 4400;
-  let currentIndex = Array.from(radios).findIndex(radio => radio.checked);
+  let currentIndex = 0;
   let autoplayTimer;
-
-  if (currentIndex < 0) currentIndex = 0;
 
   function scheduleNext(delay) {
     clearTimeout(autoplayTimer);
     autoplayTimer = setTimeout(() => moveTo(currentIndex + 1), delay);
   }
 
+  function updatePagination() {
+    paginationButtons.forEach((button, index) => {
+      if (index === currentIndex) {
+        button.setAttribute("aria-current", "true");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function moveTo(index) {
     currentIndex = (index + slides.length) % slides.length;
-    radios[currentIndex].checked = true;
     track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+    updatePagination();
     scheduleNext(transitionDuration + pauseDuration);
   }
 
   previousButton.addEventListener("click", () => moveTo(currentIndex - 1));
   nextButton.addEventListener("click", () => moveTo(currentIndex + 1));
-  radios.forEach((radio, index) => {
-    radio.addEventListener("change", () => {
-      if (radio.checked) moveTo(index);
-    });
+  paginationButtons.forEach((button, index) => {
+    button.addEventListener("click", () => moveTo(index));
   });
 
-  radios[currentIndex].checked = true;
+  let touchStart = null;
+  track.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) {
+      touchStart = null;
+      return;
+    }
+
+    touchStart = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY
+    };
+  }, { passive: true });
+
+  track.addEventListener("touchend", event => {
+    if (!touchStart) return;
+
+    const deltaX = event.changedTouches[0].clientX - touchStart.x;
+    const deltaY = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    moveTo(currentIndex + (deltaX < 0 ? 1 : -1));
+  }, { passive: true });
+
+  track.addEventListener("touchcancel", () => {
+    touchStart = null;
+  }, { passive: true });
+
   track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+  updatePagination();
   scheduleNext(pauseDuration);
 })();
 
