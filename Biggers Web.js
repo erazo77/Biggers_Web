@@ -92,16 +92,32 @@ list.forEach((item) =>
 
 /**++++++++++++++++++slider CARDS++++++++++++++++++++ */
 
+const projectSlider = document.getElementById("slide_cards");
+const previousProjectButton = document.getElementById("prev");
+const nextProjectButton = document.getElementById("next");
 
+if (projectSlider && previousProjectButton && nextProjectButton) {
+  function moveProject(direction) {
+    const cards = Array.from(projectSlider.children)
+      .filter(card => card.classList.contains("item"));
 
-document.getElementById('next').onclick = function () {
-  let lists = document.querySelectorAll('.item');
-  document.getElementById('slide_cards').appendChild(lists[0]);
+    if (cards.length < 2) {
+      console.error("No se pudo mover el slider de proyectos: faltan tarjetas.");
+      return;
+    }
+
+    if (direction > 0) {
+      projectSlider.append(cards[0]);
+    } else {
+      projectSlider.prepend(cards[cards.length - 1]);
+    }
+  }
+
+  previousProjectButton.addEventListener("click", () => moveProject(-1));
+  nextProjectButton.addEventListener("click", () => moveProject(1));
+} else {
+  console.error("No se pudo inicializar el slider de proyectos: faltan controles.");
 }
-document.getElementById('prev').onclick = function () {
-  let lists = document.querySelectorAll('.item');
-  document.getElementById('slide_cards').prepend(lists[lists.length - 1]);
-};
 
 // Slider de inicio: avance automático con controles manuales.
 (function () {

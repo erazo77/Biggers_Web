@@ -1408,41 +1408,63 @@ li {
 
 .buttons_slider_portafolio {
   position: absolute;
-  bottom: 7vh;
+  left: 0;
+  right: 0;
+  bottom: clamp(72px, 10vh, 96px);
   display: flex;
-  justify-content: space-evenly;
-  z-index: 222222;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-
-
-
+  padding: 0 clamp(16px, 4vw, 48px);
+  z-index: 20;
+  pointer-events: none;
 }
 
 .buttons_slider_portafolio button {
-  position: relative;
-  width: 4vh;
-  height: 4vh;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vh, 52px);
+  height: clamp(44px, 5vh, 52px);
+  padding: 0;
+  border: 1px solid rgba(160, 219, 233, .75);
   border-radius: 50%;
-  border: 1px solid var(--clr-terciario);
-  transition: 0.5s;
-  background-color: transparent;
+  color: var(--clr-terciario);
+  background: rgba(22, 26, 48, .82);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35), 0 0 12px rgba(97, 202, 202, .2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   cursor: pointer;
-  font-weight: 700;
-  color: var(--clr-segundario);
-  font-size: 2vh;
-  display: flex;
-  align-items: center;
+  pointer-events: auto;
+  transition: transform .2s ease, color .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
 
-@media(hover:hover) {
-  .buttons_slider_portafolio button:hover {
-    background-color: var(--clr-terciario);
-  }
+.buttons_slider_portafolio button svg {
+  width: 22px;
+  height: 22px;
+}
 
+@media (hover: hover) {
+  .buttons_slider_portafolio button:hover {
+    transform: translateY(-2px) scale(1.05);
+    color: var(--clr-principal);
+    background: linear-gradient(145deg, #a5eaf0, var(--clr-titulos));
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .4), 0 0 18px rgba(97, 202, 202, .4);
+  }
 }
 
 .buttons_slider_portafolio button:active {
-  background-color: var(--clr-terciario);
+  transform: scale(.94);
+}
+
+.buttons_slider_portafolio button:focus-visible {
+  outline: 2px solid var(--clr-parrafos);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttons_slider_portafolio button {
+    transition: none;
+  }
 }
 
 
