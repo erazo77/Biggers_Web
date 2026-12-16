@@ -4199,7 +4199,7 @@ button {
   position: absolute;
   top: auto;
   left: 0;
-  bottom: 7px;
+  bottom: 14px;
   width: 50%;
   height: 24px;
   z-index: 5;
@@ -4220,7 +4220,7 @@ button {
   top: auto;
   left: 50%;
   right: 0;
-  bottom: 7px;
+  bottom: 14px;
   width: 50%;
   height: 24px;
   z-index: 5;
@@ -4234,6 +4234,28 @@ button {
   padding-left: 6px;
   text-align: left;
   white-space: nowrap;
+}
+
+.precio_biggers__amount {
+  display: inline-block;
+  transform-origin: left center;
+  animation: precio-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes precio-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .precio_biggers__amount {
+    animation: none;
+  }
 }
 
 @media (max-width: 1200px) {
