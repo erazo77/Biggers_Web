@@ -4051,9 +4051,19 @@ button {
   }
 }
 
+@keyframes precio-pulse-suave {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .82;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .precio_biggers__amount {
-    animation: none;
+    animation: precio-pulse-suave 2.6s ease-in-out infinite;
   }
 }
 
