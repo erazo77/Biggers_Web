@@ -97,6 +97,37 @@ const previousProjectButton = document.getElementById("prev");
 const nextProjectButton = document.getElementById("next");
 
 if (projectSlider && previousProjectButton && nextProjectButton) {
+  function loadProjectCardImage(card) {
+    const image = card.dataset.backgroundImage;
+    if (!image) return;
+    card.style.backgroundImage = `url("${image}")`;
+    delete card.dataset.backgroundImage;
+    projectImageObserver?.unobserve(card);
+  }
+
+  const projectImageObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || getComputedStyle(entry.target).opacity === "0") return;
+        loadProjectCardImage(entry.target);
+      });
+    }, { rootMargin: "200px" })
+    : null;
+
+  projectSlider.querySelectorAll(".item[data-background-image]").forEach(card => {
+    if (projectImageObserver) {
+      projectImageObserver.observe(card);
+    } else {
+      loadProjectCardImage(card);
+    }
+  });
+
+  function loadVisibleProjectImages() {
+    projectSlider.querySelectorAll(".item[data-background-image]").forEach(card => {
+      if (getComputedStyle(card).opacity !== "0") loadProjectCardImage(card);
+    });
+  }
+
   function moveProject(direction) {
     const cards = Array.from(projectSlider.children)
       .filter(card => card.classList.contains("item"));
@@ -111,6 +142,7 @@ if (projectSlider && previousProjectButton && nextProjectButton) {
     } else {
       projectSlider.prepend(cards[cards.length - 1]);
     }
+    loadVisibleProjectImages();
   }
 
   previousProjectButton.addEventListener("click", () => moveProject(-1));
@@ -350,6 +382,12 @@ finalLayers.addEventListener('click', () => {
   const AUTOPLAY_DELAY = 4000;
 
   function showImagen(idx) {
+    const image = imagenes[idx];
+    if (image && image.dataset.src) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
+
     imagenes.forEach((img, i) => {
       img.classList.toggle('active', i === idx);
     });
@@ -391,7 +429,17 @@ finalLayers.addEventListener('click', () => {
 
   // Iniciar autoplay al cargar
   showImagen(0);
-  startAutoplay();
+  const gallery = document.querySelector('.slider_imagenes_wrapper');
+  if ("IntersectionObserver" in window && gallery) {
+    const galleryObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      startAutoplay();
+      galleryObserver.disconnect();
+    }, { rootMargin: "200px" });
+    galleryObserver.observe(gallery);
+  } else {
+    startAutoplay();
+  }
 })();
 
 // === SLIDER VERTICAL AUTOMÁTICO UI/UX EN ACERCA ===
