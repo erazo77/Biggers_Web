@@ -4047,23 +4047,25 @@ button {
   }
 
   50% {
-    transform: scale(1.08);
+    transform: scale(1.12);
   }
 }
 
 @keyframes precio-pulse-suave {
   0%, 100% {
+    transform: scale(1);
     opacity: 1;
   }
 
   50% {
-    opacity: .82;
+    transform: scale(1.1);
+    opacity: .9;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .precio_biggers__amount {
-    animation: precio-pulse-suave 2.6s ease-in-out infinite;
+    animation: precio-pulse-suave 2.4s ease-in-out infinite;
   }
 }
 
