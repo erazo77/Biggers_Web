@@ -213,6 +213,54 @@ if (projectSlider && previousProjectButton && nextProjectButton) {
   scheduleNext(pauseDuration);
 })();
 
+const contactoForm = document.getElementById("contacto-formulario");
+const contactoEnvioEstado = document.getElementById("contacto-envio-estado");
+
+if (contactoForm && contactoEnvioEstado) {
+  contactoForm.addEventListener("submit", event => {
+    event.preventDefault();
+    contactoEnvioEstado.replaceChildren();
+
+    const formData = new FormData(contactoForm);
+    const tipoProyecto = contactoForm.querySelector('select[name="tipo-proyecto"]');
+    if (!tipoProyecto || !tipoProyecto.value) {
+      contactoEnvioEstado.textContent = "Selecciona un tipo de proyecto.";
+      tipoProyecto?.focus();
+      return;
+    }
+
+    const nombre = String(formData.get("nombre") || "").trim();
+    const correo = String(formData.get("correo") || "").trim();
+    const telefono = String(formData.get("telefono") || "").trim();
+    const mensaje = String(formData.get("mensaje") || "").trim();
+    const detalles = [
+      "Hola, quiero recibir información para un proyecto.",
+      "",
+      `Nombre: ${nombre}`,
+      `Correo: ${correo}`,
+      ...(telefono ? [`Teléfono: ${telefono}`] : []),
+      `Tipo de proyecto: ${tipoProyecto.selectedOptions[0].textContent.trim()}`,
+      `Mensaje: ${mensaje}`
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/573028463974?text=${encodeURIComponent(detalles)}`;
+    const whatsappWindow = window.open(whatsappUrl, "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      contactoEnvioEstado.textContent = "WhatsApp se abrió con tus datos. Revisa el mensaje y pulsa Enviar.";
+      return;
+    }
+
+    contactoEnvioEstado.append("El navegador bloqueó la ventana. ");
+    const whatsappLink = document.createElement("a");
+    whatsappLink.href = whatsappUrl;
+    whatsappLink.target = "_blank";
+    whatsappLink.rel = "noopener noreferrer";
+    whatsappLink.textContent = "Abrir WhatsApp con el mensaje";
+    contactoEnvioEstado.append(whatsappLink);
+  });
+}
+
 document.querySelectorAll('.btn_visitar_proyecto').forEach(button => {
   button.addEventListener('click', () => {
     window.location.assign(button.dataset.url);

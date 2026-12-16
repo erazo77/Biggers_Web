@@ -2448,7 +2448,9 @@ button {
 
 .acerca_lista {
   position: relative;
+  top: auto;
   width: 100%;
+  height: auto;
   min-height: 50vh;
   border-radius: 1.8vh;
   overflow: hidden;
@@ -3271,7 +3273,6 @@ button {
   height: 350px;
   overflow: visible;
   border-radius: 2.5vh;
-  box-shadow: 0 5px 10px 0 var(--clr-dorado);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4401,6 +4402,22 @@ button {
 .btn-enviar:focus-visible {
   outline: 3px solid rgba(240, 236, 229, 0.9);
   outline-offset: 3px;
+}
+
+.contacto-envio-estado {
+  margin: 14px 0 0;
+  color: var(--clr-parrafos);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.contacto-envio-estado:empty {
+  display: none;
+}
+
+.contacto-envio-estado a {
+  color: var(--clr-titulos);
+  font-weight: 700;
 }
 
 .redes-sociales {
