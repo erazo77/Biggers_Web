@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Biggers Web.css?v=project-controls-2">
+    <link rel="stylesheet" href="Biggers Web.css?v=contact-redesign-1">
     <link rel="shortcut icon" href="./video/LOGO_BIGGERS.gif" type="image/x-icon">
     <title>Biggers_web</title>
 </head>
@@ -123,35 +123,6 @@
     </header>
 
     <main>
-        <!-- contenedor formulario -->
-
-        <div class="conten_form">
-            <p class="Cerrar_formulario">X</p>
-            <form class="form_contacto_biggers">
-                <h2 class="titulo_form">Contáctanos</h2>
-                <div class="grupo_form">
-                    <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" autocomplete="off">
-                </div>
-                <div class="grupo_form">
-                    <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com"
-                        autocomplete="off">
-                </div>
-                <div class="grupo_form">
-                    <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" required placeholder="Tu teléfono"
-                        autocomplete="off">
-                </div>
-                <div class="grupo_form">
-                    <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" rows="4" required
-                        placeholder="Escribe tu mensaje..."></textarea>
-                </div>
-                <button type="submit" class="btn_enviar_form">Enviar mensaje</button>
-            </form>
-        </div>
-
         <section id="Inicio">
             <div class="cont_inicio_Biggers">
 
@@ -1216,8 +1187,30 @@
         </section>
 
             <section class="contacto" id="contacto">
+                <div class="contacto-burbujas" aria-hidden="true">
+                    <div class="glowing">
+                        <span style="--i:1;"></span>
+                        <span style="--i:2;"></span>
+                        <span style="--i:3;"></span>
+                    </div>
+                    <div class="glowing">
+                        <span style="--i:1;"></span>
+                        <span style="--i:2;"></span>
+                        <span style="--i:3;"></span>
+                    </div>
+                    <div class="glowing">
+                        <span style="--i:1;"></span>
+                        <span style="--i:2;"></span>
+                        <span style="--i:3;"></span>
+                    </div>
+                </div>
                 <div class="contacto-container">
                     <div class="contacto-info">
+                        <div class="contacto-brand">
+                            <img loading="lazy" decoding="async" class="contacto-logo"
+                                src="./video/LOGO_BIGGERS.gif" alt="Logo de Biggers Web">
+                            <span>DISEÑO DIGITAL<br>CON PROPÓSITO</span>
+                        </div>
                         <h2>Contáctanos</h2>
                         <p>Estamos listos para ayudarte a impulsar tu marca o negocio. Escríbenos y te responderemos lo
                             antes posible.</p>
@@ -1239,22 +1232,49 @@
 
                     <div class="contacto-form">
                         <form>
-                            <div class="input-group">
-                                <label for="contacto-nombre">Tu nombre</label>
-                                <input id="contacto-nombre" name="nombre" type="text" autocomplete="name"
-                                    placeholder="¿Cómo te llamas?" required>
+                            <div class="contacto-form-header">
+                                <span>CUÉNTANOS TU IDEA</span>
+                                <h3>Hagamos algo increíble</h3>
+                                <p>Déjanos tus datos y nos pondremos en contacto contigo.</p>
                             </div>
-                            <div class="input-group">
-                                <label for="contacto-correo">Correo electrónico</label>
-                                <input id="contacto-correo" name="correo" type="email" autocomplete="email"
-                                    placeholder="tunombre@correo.com" required>
+                            <div class="contacto-form-fields">
+                                <div class="input-group">
+                                    <label for="contacto-nombre">Tu nombre</label>
+                                    <input id="contacto-nombre" name="nombre" type="text" autocomplete="name"
+                                        placeholder="¿Cómo te llamas?" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="contacto-correo">Correo electrónico</label>
+                                    <input id="contacto-correo" name="correo" type="email" autocomplete="email"
+                                        placeholder="tunombre@correo.com" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="contacto-telefono">Teléfono</label>
+                                    <input id="contacto-telefono" name="telefono" type="tel" autocomplete="tel"
+                                        placeholder="+57 300 000 0000">
+                                </div>
+                                <div class="input-group">
+                                    <label for="contacto-tipo-proyecto">Tipo de proyecto</label>
+                                    <select id="contacto-tipo-proyecto" name="tipo-proyecto" required>
+                                        <option value="" disabled selected>Selecciona una opción</option>
+                                        <option value="diseno-web">Diseño de página web</option>
+                                        <option value="tienda-en-linea">Tienda en línea</option>
+                                        <option value="actualizacion-web">Actualización de sitio web</option>
+                                        <option value="contenido-digital">Contenido para redes sociales</option>
+                                        <option value="branding">Diseño gráfico y branding</option>
+                                        <option value="otro">Otro proyecto</option>
+                                    </select>
+                                </div>
+                                <div class="input-group input-group--full">
+                                    <label for="contacto-mensaje">Mensaje</label>
+                                    <textarea id="contacto-mensaje" name="mensaje" rows="5"
+                                        placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+                                </div>
                             </div>
-                            <div class="input-group">
-                                <label for="contacto-mensaje">Mensaje</label>
-                                <textarea id="contacto-mensaje" name="mensaje" rows="5"
-                                    placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
-                            </div>
-                            <button class="btn-enviar" type="submit">Enviar mensaje</button>
+                            <button class="btn-enviar" type="submit">
+                                <span>Enviar mensaje</span>
+                                <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+                            </button>
                         </form>
                     </div>
                 </div>
@@ -1319,7 +1339,7 @@
     <!--iconos -->
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <script src="Biggers Web.js?v=project-controls-2"></script>
+    <script src="Biggers Web.js?v=contact-redesign-1"></script>
 
     <div id="fb-root"></div>
     <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v19.0"

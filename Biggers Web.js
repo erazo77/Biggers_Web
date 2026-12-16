@@ -59,23 +59,6 @@ if (backToTopButton) {
 
 
 
-/** Boton contacto activar conte formulario */
-let BotonContacto = document.querySelector(".boton_contacto");
-let ContenedorFormulario = document.querySelector(".conten_form")
-let cerrarform = document.querySelector(".Cerrar_formulario");
-
-BotonContacto.onclick = function () {
-  ContenedorFormulario.classList.toggle("visibleform")
-
-  cerrarform.onclick = function () {
-    ContenedorFormulario.classList.remove("visibleform")
-  }
-}
-
-
-
-
-
 //* barra de navegacion lateral*//
 
 const list = document.querySelectorAll(".list");
